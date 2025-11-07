@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+      - /app/node_modules  # node_modules はコンテナ内に残す
+    ports:
+      - "4321:4321"
+    # exec でコンテナに入るための設定
+    stdin_open: true
+    tty: true
+    
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080" # Adminerのポート
+    volumes:
+      - ./data:/data # SQLiteデータベースファイルを共有
